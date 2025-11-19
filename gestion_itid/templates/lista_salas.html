@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Salas Disponibles</h2>
+<div class="row">
+
+    <!-- Aqui hacemos lo siguiente: por cada sala que se encuentre en la lista salas, se repetira la accion del codigo de abajo -->
+    {% for sala in salas %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 p-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-3">
+
+                    <!-- Preguntamos si la sala esta disponible para cambiar el color de la etiqueta -->
+                    <!-- Si es true ponemos verde, si es false ponemos rojo (esto para mostrar la disponibilidad de mejor manera)-->
+                    <h5 class="card-title fw-bold">{{ sala.nombre }}</h5>
+                    {% if sala.disponible %}
+                        <span class="badge bg-success">Disponible c:</span>
+                    {% else %}
+                        <span class="badge bg-danger">Ocupada :c</span>
+                    {% endif %}
+                </div>
+                <p class="text-muted">Capacidad de la sala: {{ sala.capacidad }}</p>
+                <div class="d-grid mt-3">
+                    
+                    <!--Este boton cambia el texto y color dependiendo de si se puede reservar o no -->
+                    <!-- Ademas de eso tambien ocupamos el ID para saber a que pagina/sala se refiere -->
+                    <a href="{% url 'detalle_sala' sala.id %}" class="btn {% if sala.disponible %}btn-primary{% else %}btn-secondary{% endif %}">
+                        {% if sala.disponible %}Reservar{% else %}Ver Detalle{% endif %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

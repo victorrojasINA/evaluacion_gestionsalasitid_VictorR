@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h3>{{ sala.nombre }}</h3>
+            
+            <!-- Aqui reviso si la sala esta disponible, si es esta disponible se muestra el formulario -->
+            {% if sala.disponible %}
+                
+                <div class="alert alert-success">Sala disponible, maximo de 2 horas por reserva</div>
+                
+                <!-- Aqui se abre el formulario para guardar la reserva -->
+                <form method="post">
+                    <!-- Esto es el token de seguridad, si no lo pongo django no me deja enviar datos -->
+                    {% csrf_token %}
+                    
+                    <!-- Con esto django pone los campos del formulario solo -->
+                    {{ form.as_p }}
+                    
+                    <button type="submit" class="btn btn-success w-100 mt-2">Confirmar Reserva</button>
+                </form>
+
+            {% else %}
+                
+                <!-- Si la sala no esta libre muestro esta alerta -->
+                <div class="alert alert-warning">La sala esta ocupada actualmente</div>
+                
+                <!-- Si existe una reserva activa muestro a que hora se libera esta reserva -->
+                {% if reserva_activa %}
+                <div class="mt-3 p-3 bg-light rounded">
+                    <strong>Horario de Ocupacion:</strong>
+                    <ul class="list-unstyled">
+                        <!-- Uso el filtro date H i para que se vea solo la hora y minutos mas limpio, es decir que se vea mas comodo para el usuario que manipule el programa -->
+                        <li>Inicio: {{ reserva_activa.fecha_inicio|date:"H:i" }}</li>
+                        <li>Termino: {{ reserva_activa.fecha_termino|date:"H:i" }}</li>
+                    </ul>
+                </div>
+                {% endif %}
+
+            {% endif %}
+            
+            <a href="{% url 'lista_salas' %}" class="btn btn-link mt-3 text-center">Volver</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
